@@ -1,0 +1,184 @@
+================================================================================
+LINUX FIX UPDATE - Barcode Scanner Pro v1.0.1
+================================================================================
+
+Date: 2024
+Issue: Qt Platform Plugin Error on Linux
+Status: FIXED ✓
+
+================================================================================
+CHANGES MADE
+================================================================================
+
+1. ✓ Updated requirements.txt
+   - Added QStylizer for better Linux compatibility
+
+2. ✓ Enhanced run.sh
+   - Added automatic display server detection (Wayland/X11)
+   - Added environment variable setup for Linux
+   - Improved error handling
+   - Better error messages with troubleshooting hints
+
+3. ✓ Created install_linux.sh
+   - Automatic Linux distribution detection
+   - Auto-installation for Ubuntu, Debian, Fedora, RHEL, Arch, CentOS
+   - Installs all system dependencies
+   - Verifies MySQL installation
+   - Makes all scripts executable
+
+4. ✓ Created LINUX_SETUP.md
+   - Complete Linux installation guide
+   - Detailed troubleshooting for 7 common issues
+   - Distribution-specific instructions
+   - Advanced configuration options
+   - Virtual environment setup guide
+
+5. ✓ Created LINUX_QUICK_FIX.txt
+   - Quick reference for common issues
+   - 4 quick solution paths
+   - Verification commands
+   - Emergency debugging
+
+================================================================================
+HOW TO FIX YOUR INSTALLATION
+================================================================================
+
+OPTION A: Full Automatic Setup (Recommended)
+───────────────────────────────────────────
+
+chmod +x install_linux.sh
+./install_linux.sh
+
+This will:
+✓ Auto-detect your Linux distribution
+✓ Install all system libraries
+✓ Install all Python packages
+✓ Verify MySQL server
+✓ Set up everything
+
+Then:
+1. nano config.py  (Update MySQL credentials)
+2. mysql -u root -p < setup_database.sql
+3. ./run.sh
+
+OPTION B: Quick Manual Fix
+──────────────────────────
+
+# Ubuntu/Debian:
+sudo apt-get install libxkbcommon-x11-0 libdbus-1-3
+pip3 install --upgrade PyQt5==5.15.9
+./run.sh
+
+# Fedora/RHEL:
+sudo dnf install libxkbcommon-x11 dbus-libs
+pip3 install --upgrade PyQt5==5.15.9
+./run.sh
+
+# Arch:
+sudo pacman -S libxkbcommon dbus
+pip3 install --upgrade PyQt5==5.15.9
+./run.sh
+
+OPTION C: Force Display Server
+───────────────────────────────
+
+export QT_QPA_PLATFORM=xcb
+./run.sh
+
+Or for Wayland:
+export QT_QPA_PLATFORM=wayland
+./run.sh
+
+OPTION D: Rebuild Everything
+──────────────────────────────
+
+pip3 uninstall PyQt5 PyQt5-sip -y
+pip3 install PyQt5==5.15.9 PyQt5-sip==12.13.0
+./run.sh
+
+================================================================================
+FILES ADDED/MODIFIED
+================================================================================
+
+MODIFIED:
+  ✓ requirements.txt         - Added QStylizer
+  ✓ run.sh                   - Enhanced with Linux-specific setup
+
+NEW FILES:
+  ✓ install_linux.sh         - Automatic installer for Linux
+  ✓ LINUX_SETUP.md           - Complete 447-line guide
+  ✓ LINUX_QUICK_FIX.txt      - Quick reference (this guide)
+  ✓ LINUX_UPDATE_SUMMARY.txt - This file
+
+================================================================================
+QUICK COMMANDS
+================================================================================
+
+Make executables:
+  chmod +x install_linux.sh run.sh
+
+Run automatic installer:
+  ./install_linux.sh
+
+Run application:
+  ./run.sh
+
+With debug:
+  QT_DEBUG_PLUGINS=1 ./run.sh
+
+Force X11:
+  export QT_QPA_PLATFORM=xcb && ./run.sh
+
+Force Wayland:
+  export QT_QPA_PLATFORM=wayland && ./run.sh
+
+Check dependencies:
+  python3 -c "import PyQt5; print('OK')"
+
+Test MySQL:
+  mysql -u root -p -e "SELECT 1"
+
+================================================================================
+BEFORE RUNNING
+================================================================================
+
+1. Make sure Python 3 is installed:
+   python3 --version
+
+2. Make sure MySQL is running:
+   sudo systemctl start mysql     (Ubuntu/Debian)
+   sudo systemctl start mysqld    (Fedora/RHEL)
+   sudo systemctl start mariadb   (Arch)
+
+3. Choose one fix method from above
+
+4. Update config.py with your MySQL credentials
+
+5. Run: ./run.sh
+
+================================================================================
+DEFAULT LOGIN
+================================================================================
+
+Username: admin
+Password: admin
+
+⚠️  Change these immediately after first login!
+
+================================================================================
+SUPPORT
+================================================================================
+
+If still having issues:
+
+1. Read LINUX_SETUP.md (complete guide)
+2. Check LINUX_QUICK_FIX.txt (quick solutions)
+3. Review TROUBLESHOOT.md (general troubleshooting)
+4. Check config.py (verify settings)
+5. Run debug: QT_DEBUG_PLUGINS=1 python3 main.py
+
+All documentation is included in the application folder.
+
+Good luck! 🍀
+
+For more info: See LINUX_SETUP.md

@@ -1,0 +1,124 @@
+================================================================================
+BARCODE SCANNER PRO - BUILD .EXE (QUICK GUIDE)
+================================================================================
+
+CARA TERCEPAT MEMBUAT .EXE:
+--------------------------
+
+1. WINDOWS Users:
+   Double-click: build_exe.bat
+   
+   Atau di Command Prompt:
+   python build_exe.py
+
+2. LINUX/MAC Users:
+   chmod +x build_exe.sh
+   ./build_exe.sh
+   
+   Atau:
+   python3 build_exe.py
+
+3. TUNGGU 5-15 MENIT (tergantung kecepatan komputer)
+
+4. SELESAI! File ada di: dist/BarcodeScanner/BarcodeScanner.exe
+
+================================================================================
+YANG TERJADI SAAT BUILD:
+================================================================================
+
+Build script akan:
+✓ Check PyInstaller installation
+✓ Clean previous builds
+✓ Compile Python code to executable
+✓ Bundle semua dependencies
+✓ Create launcher scripts
+✓ Copy configuration files
+✓ Generate README
+
+File .exe yang dihasilkan:
+- Size: 200-300MB (includes Python runtime)
+- Type: Standalone (tidak perlu Python di target computer)
+- Location: dist/BarcodeScanner/BarcodeScanner.exe
+
+================================================================================
+DISTRIBUSI KE USER:
+================================================================================
+
+1. Zip folder: dist/BarcodeScanner
+2. Send ke user
+3. User extract dan:
+   - Edit config.py (MySQL credentials)
+   - Run: mysql -u root -p < setup_database.sql
+   - Double-click: BarcodeScanner.exe
+
+User tidak perlu install Python!
+
+================================================================================
+TROUBLESHOOTING:
+================================================================================
+
+ERROR: "Python not found"
+→ Install Python 3.8+ dari python.org
+→ Restart command prompt/terminal
+
+ERROR: "ModuleNotFoundError"
+→ pip install -r requirements.txt
+→ python build_exe.py
+
+ERROR: PyInstaller not found
+→ pip install pyinstaller
+→ python build_exe.py
+
+EXE tidak jalan setelah dibuat?
+→ Check error message di console
+→ Verify MySQL server is running
+→ Check config.py credentials
+
+================================================================================
+FILE LOCATIONS:
+================================================================================
+
+Source Files:
+├── main.py
+├── config.py
+├── requirements.txt
+└── ui/ db/ utils/
+
+Build Scripts:
+├── build_exe.py          (Main build script)
+├── build_exe.bat         (Windows launcher)
+└── build_exe.sh          (Linux/Mac launcher)
+
+Output:
+dist/BarcodeScanner/
+├── BarcodeScanner.exe    (The main executable!)
+├── config.py
+├── setup_database.sql
+├── README_EXE.txt
+└── _internal/            (Auto-generated)
+
+================================================================================
+NEXT STEPS:
+================================================================================
+
+1. Run: python build_exe.py (atau double-click build_exe.bat)
+2. Wait untuk build process selesai
+3. Go to: dist/BarcodeScanner/
+4. Test: Double-click BarcodeScanner.exe
+5. Zip folder untuk distribusi
+
+================================================================================
+NOTES:
+================================================================================
+
+• Build memerlukan RAM ~1GB dan temp space ~500MB
+• Pertama kali lebih lambat, build berikutnya lebih cepat (cache)
+• .exe adalah legitimate executable (bukan virus/malware)
+• Config.py berisi MySQL credentials - keep secure!
+• Antivirus mungkin warning (false positive) - it's safe
+• Target computer hanya perlu Windows + MySQL server
+
+================================================================================
+DETAIL LENGKAP: Baca BUILD_EXE.md
+REVISI LOG: Baca REVISI_v3.md
+================================================================================

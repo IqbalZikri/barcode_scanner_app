@@ -1,0 +1,12 @@
+PyQt5==5.15.9
+PyQt5-sip==12.13.0
+PyMySQL==1.1.0
+python-barcode==0.15.1
+openpyxl
+pillow==10.0.0
+pyzbar==0.1.9
+cryptography==41.0.3
+python-dotenv==1.0.0
+QStylizer==0.2.2
+pytz
+hupper
